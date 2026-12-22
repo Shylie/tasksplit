@@ -1,4 +1,4 @@
-package com.task.slpit;
+package com.task.split;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class TaskSplitApp {
 
 	public static void main(String[] args) {
-		SpringApplication.run(SlpitApplication.class, args);
+		SpringApplication.run(TaskSplitApp.class, args);
 	}
 
 }
