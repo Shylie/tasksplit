@@ -1,4 +1,4 @@
-package com.task.split.task;
+package com.tasksplit.task;
 
 public class TaskRepository {
 

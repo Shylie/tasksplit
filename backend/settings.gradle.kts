@@ -1,1 +1,1 @@
-rootProject.name = "slpit"
+rootProject.name = "tasksplit"

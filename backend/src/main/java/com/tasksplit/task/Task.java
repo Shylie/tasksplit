@@ -1,4 +1,4 @@
-package com.task.split.task;
+package com.tasksplit.task;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
