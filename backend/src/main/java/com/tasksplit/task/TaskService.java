@@ -1,0 +1,61 @@
+package com.tasksplit.task;
+
+import java.util.List;
+import java.util.Optional;
+import org.springframework.stereotype.Service;
+import com.tasksplit.task.dto.CreateUpdateTaskDTO;
+import com.tasksplit.task.dto.TaskDTO;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class TaskService {
+
+    private final TaskRepository tasks;
+
+    // *** CREATE TASK ***
+    public TaskDTO createTask(CreateUpdateTaskDTO taskDTO) {
+        Task task = new Task();
+        task.setTitle(taskDTO.title());
+        task.setDetail(taskDTO.detail());
+        return convertToDTO(tasks.save(task));
+    }
+
+    // *** GET TASKS***
+    public List<TaskDTO> getTasks() {
+        return tasks.findAllTaskDTOs();
+    }
+
+    // *** GET TASK ***
+    public Optional<TaskDTO> getTask(Long id) {
+        return tasks.findById(id).map(this::convertToDTO);
+    }
+
+    // *** UPDATE TASK ***
+    public boolean updateTask(Long id, CreateUpdateTaskDTO updateTask) {
+        Optional<Task> result = tasks.findById(id);
+        if (result.isEmpty())
+            return false;
+        Task task = result.get();
+        task.setTitle(updateTask.title());
+        task.setDetail(updateTask.detail());
+        tasks.save(task);
+        return true;
+    }
+
+    // *** DELETE TASK
+    public boolean deleteTask(Long id) {
+        if (!tasks.existsById(id))
+            return false;
+        tasks.deleteById(id);
+        return true;
+    }
+
+    // *** Shared ***
+    public TaskDTO convertToDTO(Task task) {
+        return new TaskDTO(
+                task.getId(),
+                task.getTitle(),
+                task.getDetail());
+    }
+}
