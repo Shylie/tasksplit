@@ -25,5 +25,5 @@ public class Task {
     private String title;
 
     @Column(columnDefinition = "text")
-    private String details;
+    private String detail;
 }
