@@ -19,11 +19,11 @@ import lombok.AllArgsConstructor;
 public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Column(nullable = false)
     private String title;
 
     @Column(columnDefinition = "text")
-    private String details;
+    private String description;
 }
