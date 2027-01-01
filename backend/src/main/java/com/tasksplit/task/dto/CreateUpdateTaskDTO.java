@@ -10,5 +10,5 @@ public record CreateUpdateTaskDTO (
     String title,
 
     @NotNull
-    String detail
+    String description
 ) {}

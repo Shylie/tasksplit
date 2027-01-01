@@ -25,30 +25,35 @@ public class TaskController {
 
     private final TaskService service;
 
+    // *** CREATE TASK ***
     @PostMapping
     public ResponseEntity<TaskDTO> createTask(@Valid @RequestBody CreateUpdateTaskDTO taskDTO) {
         return ResponseEntity.status(201).body(service.createTask(taskDTO));
     }
 
+    // *** GET TASK ***
     @GetMapping("/{id}")
-    public ResponseEntity<TaskDTO> getTask(@PathVariable Long id) {
+    public ResponseEntity<TaskDTO> getTask(@PathVariable Integer id) {
         return ResponseEntity.of(service.getTask(id));
     }
 
+    // *** GET TASKS ***
     @GetMapping()
     public ResponseEntity<List<TaskDTO>> getTasks() {
         return ResponseEntity.ok(service.getTasks());
     }
 
+    // *** UPDATE TASK ***
     @PutMapping("/{id}")
-    public ResponseEntity<Void> updateTask(@PathVariable long id, @Valid @RequestBody CreateUpdateTaskDTO taskDTO) {
+    public ResponseEntity<Void> updateTask(@PathVariable Integer id, @Valid @RequestBody CreateUpdateTaskDTO taskDTO) {
         return service.updateTask(id, taskDTO)
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.notFound().build();
     }
 
+    // *** DELETE TASK
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTask(@PathVariable long id) {
+    public ResponseEntity<Void> deleteTask(@PathVariable Integer id) {
         return service.deleteTask(id)
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.notFound().build();

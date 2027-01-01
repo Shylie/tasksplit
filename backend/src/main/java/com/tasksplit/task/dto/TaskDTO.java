@@ -1,7 +1,7 @@
 package com.tasksplit.task.dto;
 
 public record TaskDTO(
-        Long id,
+        Integer id,
         String title,
-        String detail) {
+        String description) {
 }

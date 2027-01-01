@@ -17,7 +17,7 @@ public class TaskService {
     public TaskDTO createTask(CreateUpdateTaskDTO taskDTO) {
         Task task = new Task();
         task.setTitle(taskDTO.title());
-        task.setDetail(taskDTO.detail());
+        task.setDescription(taskDTO.description());
         return convertToDTO(tasks.save(task));
     }
 
@@ -27,24 +27,24 @@ public class TaskService {
     }
 
     // *** GET TASK ***
-    public Optional<TaskDTO> getTask(Long id) {
+    public Optional<TaskDTO> getTask(Integer id) {
         return tasks.findById(id).map(this::convertToDTO);
     }
 
     // *** UPDATE TASK ***
-    public boolean updateTask(Long id, CreateUpdateTaskDTO updateTask) {
+    public boolean updateTask(Integer id, CreateUpdateTaskDTO updateTask) {
         Optional<Task> result = tasks.findById(id);
         if (result.isEmpty())
             return false;
         Task task = result.get();
         task.setTitle(updateTask.title());
-        task.setDetail(updateTask.detail());
+        task.setDescription(updateTask.description());
         tasks.save(task);
         return true;
     }
 
     // *** DELETE TASK
-    public boolean deleteTask(Long id) {
+    public boolean deleteTask(Integer id) {
         if (!tasks.existsById(id))
             return false;
         tasks.deleteById(id);
@@ -56,6 +56,6 @@ public class TaskService {
         return new TaskDTO(
                 task.getId(),
                 task.getTitle(),
-                task.getDetail());
+                task.getDescription());
     }
 }
