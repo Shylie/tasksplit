@@ -1,0 +1,21 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+.layout-main {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 36px;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .layout-main {
+    padding: 20px 16px;
+  }
+}
