@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import Login from './pages/Login';
+import Profile from './pages/Profile';
 import Register from './pages/Register';
 
 function App() {
@@ -15,7 +16,7 @@ function App() {
           <Route path="/notes" element={<div></div>} />
           <Route path="/checklist" element={<div></div>} />
           <Route path="/workareas" element={<div></div>} />
-          <Route path="/profile" element={<div></div>} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
